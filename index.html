@@ -166,4 +166,60 @@
     function renderStart() {
       app.innerHTML = `
         <h1>God jul, älskling 🎄</h1>
-        <p>Svara på 10 frågor om mig
+        <p>Svara på 10 frågor om mig och oss. Får du minst <strong>${PASS_SCORE} av 10 rätt</strong> låser du upp ditt presentkort!</p>
+        <button class="btn" onclick="renderQuestion()">Starta quizet</button>
+      `;
+    }
+
+    function renderQuestion() {
+      const item = QUESTIONS[index];
+      const pct = (index / QUESTIONS.length) * 100;
+      app.innerHTML = `
+        <div style="font-size:0.9rem;color:var(--accent);">Fråga ${index + 1} av ${QUESTIONS.length}</div>
+        <div class="progress"><div style="width:${pct}%"></div></div>
+        <h1>${item.q}</h1>
+        <div class="options">
+          ${item.options.map((opt, i) => `
+            <button class="opt" onclick="answer(${i})">${opt}</button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function answer(choice) {
+      if (choice === QUESTIONS[index].correct) score++;
+      index++;
+      if (index < QUESTIONS.length) {
+        renderQuestion();
+      } else {
+        renderResult();
+      }
+    }
+
+    function renderResult() {
+      const won = score >= PASS_SCORE;
+      app.innerHTML = won ? `
+        <h1>BOOOOM! Grattis! 🎉</h1>
+        <p>Du fick <strong>${score} av ${QUESTIONS.length}</strong> rätt.</p>
+        <div class="voucher">
+          <div class="voucher-title">Presentkort: Steam Hotel &amp; Kokpunkten</div>
+          <p style="margin:0;color:var(--text);">Du har vunnit <strong>en natt på Steam Hotel</strong> inklusive <strong>bad på Kokpunkten</strong>! Skicka en skärmdump till mig så bokar vi datum.</p>
+        </div>
+        <button class="btn" onclick="restart()">Kör igen</button>
+      ` : `
+        <h1>Så nära! 😅</h1>
+        <p>Du fick <strong>${score} av ${QUESTIONS.length}</strong> rätt (du behöver minst ${PASS_SCORE} rätt för att låsa upp presentkortet).</p>
+        <button class="btn" onclick="restart()">Försök igen</button>
+      `;
+    }
+
+    function restart() {
+      index = 0;
+      score = 0;
+      renderStart();
+    }
+
+    renderStart();
+  </script>
+</body>
+</html>
