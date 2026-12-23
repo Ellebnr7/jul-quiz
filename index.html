@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>God jul – Ditt julquiz</title>
+  <style>
+    :root {
+      --bg: #10261e;
+      --card: #19382d;
+      --accent: #d4af37;
+      --accent-soft: rgba(212, 175, 55, 0.16);
+      --text: #f7f3e8;
+      --muted: #c8d2cc;
+      --crimson: #8f2d34;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1d4436, var(--bg));
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    .box {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    h1 { margin: 0 0 10px; font-size: 1.65rem; line-height: 1.25; }
+    p { color: var(--muted); line-height: 1.5; }
+    .progress {
+      height: 8px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 14px 0 22px;
+    }
+    .progress > div {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+    .options { display: grid; gap: 10px; margin-top: 18px; }
+    button.opt {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button.opt:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .voucher {
+      border: 2px dashed var(--accent);
+      border-radius: 16px;
+      padding: 22px;
+      background: rgba(143, 45, 52, 0.32);
+      margin-top: 18px;
+    }
+    .voucher-title {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+    .btn {
+      margin-top: 20px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #10261e;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="box" id="app"></div>
+
+  <script>
+    const PASS_SCORE = 7;
+
+    const QUESTIONS = [
+      {
+        q: "Vilket år träffade vi varandra för absolut första gången?",
+        options: ["2019", "2020", "2021", "2022"],
+        correct: 3
+      },
+      {
+        q: "När fyller jag år?",
+        options: ["25 mars", "26 mars", "27 mars", "24 mars"],
+        correct: 1
+      },
+      {
+        q: "Vart var våran första dejt?",
+        options: ["Kung karl", "Astoria", "Mordor", "Bank"],
+        correct: 3
+      },
+      {
+        q: "Vilken är min favoritmat?",
+        options: ["Tacos", "Pastasallad", "Ratatouille", "Kött med tillbehör"],
+        correct: 3
+      },
+      {
+        q: "Vad gör jag helst på vintern?",
+        options: ["Åka pulka", "Åka längdskidor", "Åka slalom", "Åka snöskoter"],
+        correct: 2
+      },
+      {
+        q: "Vad är min favvodricka?",
+        options: ["Öl", "GT", "Rött vin", "Vitt vin"],
+        correct: 0
+      },
+      {
+        q: "Vad tycker jag är bäst med dig?",
+        options: [
+          "Att du bor i mordor",
+          "Att du är världens snällaste",
+          "Att du är ung och blond",
+          "Att du är bra på att laga mat"
+        ],
+        correct: 1
+      },
+      {
+        q: "Vilket ämne är jag mest nördig inom?",
+        options: ["Vintersport", "Fotboll", "Kläder", "Film"],
+        correct: 1
+      },
+      {
+        q: "Vilken är din största redflag?",
+        options: [
+          "Att du är städnarkoman",
+          "Att du är för snäll",
+          "Att du inte vet vad amortering är",
+          "Att du bor i mordor"
+        ],
+        correct: 2
+      },
+      {
+        q: "Vilken är min favoritfärg?",
+        options: ["Blå", "Röd", "Grön", "Svart"],
+        correct: 2
+      }
+    ];
+
+    let index = 0;
+    let score = 0;
+    const app = document.getElementById("app");
+
+    function renderStart() {
+      app.innerHTML = `
+        <h1>God jul, älskling 🎄</h1>
+        <p>Svara på 10 frågor om mig
